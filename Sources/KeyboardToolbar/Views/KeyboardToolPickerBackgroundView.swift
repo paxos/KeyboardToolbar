@@ -112,9 +112,11 @@ final class KeyboardToolPickerBackgroundView: UIView {
         context?.clear(rect)
         if let context = context {
             let path = makeBackgroundPath()
-            drawShadow(of: path, to: context)
-            drawHandleShadow(to: context)
-            drawFill(of: path, to: context)
+            if #unavailable(iOS 26.0) {
+                drawShadow(of: path, to: context)
+                drawHandleShadow(to: context)
+                drawFill(of: path, to: context)
+        }
             drawStroke(of: path, to: context)
         }
     }

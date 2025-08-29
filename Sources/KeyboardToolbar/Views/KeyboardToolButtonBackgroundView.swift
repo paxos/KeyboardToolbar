@@ -41,31 +41,34 @@ final class KeyboardToolButtonBackgroundView: UIView {
 
     override func draw(_ rect: CGRect) {
         super.draw(rect)
-        let context = UIGraphicsGetCurrentContext()
-        context?.clear(rect)
-        if let fillColor = fillColor {
-            let fillRect = CGRect(x: 0, y: 0, width: bounds.width, height: bounds.height - shadowLength)
-            let fillPath = CGPath(roundedRect: fillRect, cornerWidth: cornerRadius, cornerHeight: cornerRadius, transform: nil)
-            if let shadowColor = shadowColor, shadowLength != 0 {
-                var transform = CGAffineTransform(translationX: 0, y: shadowLength)
-                if let shadowPath = fillPath.copy(using: &transform) {
-                    context?.saveGState()
-                    // Draw the shadow
-                    context?.addPath(shadowPath)
-                    context?.setFillColor(shadowColor.cgColor)
-                    context?.fillPath()
-                    // Cut the filled rectangle out of the shadow so the shadow underneath isn't visible when the fill color isn't fully opaque.
-                    context?.addPath(fillPath)
-                    context?.setBlendMode(.clear)
-                    context?.setFillColor(UIColor.black.cgColor)
-                    context?.fillPath()
-                    context?.restoreGState()
+
+        if #unavailable(iOS 26.0) {
+            let context = UIGraphicsGetCurrentContext()
+            context?.clear(rect)
+            if let fillColor = fillColor {
+                let fillRect = CGRect(x: 0, y: 0, width: bounds.width, height: bounds.height - shadowLength)
+                let fillPath = CGPath(roundedRect: fillRect, cornerWidth: cornerRadius, cornerHeight: cornerRadius, transform: nil)
+                if let shadowColor = shadowColor, shadowLength != 0 {
+                    var transform = CGAffineTransform(translationX: 0, y: shadowLength)
+                    if let shadowPath = fillPath.copy(using: &transform) {
+                        context?.saveGState()
+                        // Draw the shadow
+                        context?.addPath(shadowPath)
+                        context?.setFillColor(shadowColor.cgColor)
+                        context?.fillPath()
+                        // Cut the filled rectangle out of the shadow so the shadow underneath isn't visible when the fill color isn't fully opaque.
+                        context?.addPath(fillPath)
+                        context?.setBlendMode(.clear)
+                        context?.setFillColor(UIColor.black.cgColor)
+                        context?.fillPath()
+                        context?.restoreGState()
+                    }
                 }
+                // Draw the rectangle that will be visible.
+                context?.addPath(fillPath)
+                context?.setFillColor(fillColor.cgColor)
+                context?.fillPath()
             }
-            // Draw the rectangle that will be visible.
-            context?.addPath(fillPath)
-            context?.setFillColor(fillColor.cgColor)
-            context?.fillPath()
         }
     }
 }
