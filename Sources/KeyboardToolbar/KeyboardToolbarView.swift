@@ -65,6 +65,12 @@ public final class KeyboardToolbarView: UIInputView, UIInputViewAudioFeedback {
     private func setupLayout() {
         keyboardContentLayoutGuideLeadingConstraint = keyboardContentLayoutGuide.leadingAnchor.constraint(equalTo: leadingAnchor)
         keyboardContentLayoutGuideTrailingConstraint = keyboardContentLayoutGuide.trailingAnchor.constraint(equalTo: trailingAnchor)
+
+        var bottomConstraintPadding: CGFloat = 0
+        if #available(iOS 26.0, *) {
+            bottomConstraintPadding = -20
+        }
+
         NSLayoutConstraint.activate([
             keyboardContentLayoutGuideLeadingConstraint!,
             keyboardContentLayoutGuideTrailingConstraint!,
@@ -74,7 +80,7 @@ public final class KeyboardToolbarView: UIInputView, UIInputViewAudioFeedback {
             toolbar.leadingAnchor.constraint(equalTo: keyboardContentLayoutGuide.leadingAnchor),
             toolbar.trailingAnchor.constraint(equalTo: keyboardContentLayoutGuide.trailingAnchor),
             toolbar.topAnchor.constraint(equalTo: keyboardContentLayoutGuide.topAnchor),
-            toolbar.bottomAnchor.constraint(equalTo: keyboardContentLayoutGuide.bottomAnchor)
+            toolbar.bottomAnchor.constraint(equalTo: keyboardContentLayoutGuide.bottomAnchor, constant: bottomConstraintPadding)
         ])
     }
 
